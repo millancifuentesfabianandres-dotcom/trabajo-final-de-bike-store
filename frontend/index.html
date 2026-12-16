@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BikeStore · Tienda de bicicletas</title>
+  <link rel="icon" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script src="js/file-guard.js"></script>
+</head>
+<body>
+  <div class="store">
+    <header class="store-header" id="header"></header>
+
+    <img class="hero" src="assets/img/hero.jpg" alt="Grupo de ciclistas en carretera">
+
+    <blockquote class="quote">“La bicicleta te lleva a lugares que tu coche nunca conocerá”</blockquote>
+
+    <!-- Catálogo (HU 01) -->
+    <section class="catalog">
+      <h2>Busca tu mejor opción...</h2>
+      <div class="categories" id="categorias"></div>
+
+      <div class="products-head" id="listaProductos">
+        <h3 id="tituloProductos">Todos los productos</h3>
+        <button type="button" class="btn btn-secondary btn-sm" id="verTodos" hidden>
+          <i class="fa-solid fa-xmark"></i>Ver todos
+        </button>
+      </div>
+      <div class="products" id="productos"></div>
+    </section>
+
+    <footer class="store-footer">
+      <span>© 2026 BikeStore · Proyecto académico</span>
+      <a class="link" href="admin/login.html">Panel administrativo</a>
+    </footer>
+  </div>
+
+  <script type="module" src="js/tienda/inicio.js"></script>
+</body>
+</html>

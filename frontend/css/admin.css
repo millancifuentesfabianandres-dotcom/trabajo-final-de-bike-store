@@ -1,0 +1,103 @@
+/* =====================================================================
+   BikeStore - Panel administrativo
+   ===================================================================== */
+
+/* El body se muestra cuando layout.js confirma la sesión (evita parpadeos) */
+body.admin { visibility: hidden; display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+body.admin.ready { visibility: visible; }
+
+/* ---------- Menú lateral ---------- */
+.sidebar {
+  position: sticky; top: 16px;
+  height: calc(100vh - 32px); margin: 16px 0 16px 16px; padding: 20px 14px;
+  display: flex; flex-direction: column; gap: 28px;
+  background: var(--panel); border-radius: 20px;
+}
+.brand { display: flex; align-items: center; gap: 12px; padding: 0 8px; text-decoration: none; }
+.brand img { width: 46px; height: 46px; }
+.brand strong { display: block; font-size: 19px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
+.brand small { font-size: 12px; font-weight: 600; color: var(--ink-2); }
+
+.nav { display: flex; flex-direction: column; gap: 4px; }
+.nav a {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  border-radius: 12px; text-decoration: none; font-weight: 600; color: var(--ink-2);
+}
+.nav a i { width: 18px; text-align: center; }
+.nav a:hover { background: #e9e9e9; color: var(--ink); }
+.nav a.active { background: var(--ink); color: #fff; }
+
+.sidebar-user { margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding: 12px; background: #fff; border-radius: 14px; }
+.user-chip { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.user-chip div { min-width: 0; }
+.user-chip strong, .user-chip small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.user-chip strong { font-size: 14px; }
+.user-chip small { font-size: 12px; color: var(--ink-2); }
+.avatar {
+  flex-shrink: 0; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--ink); color: #fff; font-size: 13px; font-weight: 700;
+}
+
+/* ---------- Contenido ---------- */
+.main { padding: 32px 32px 56px; }
+.page-header { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 24px; }
+.page-header p { margin-top: 6px; }
+.card-title { margin-bottom: 12px; }
+
+.toolbar { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.toolbar .search { flex: 1 1 260px; }
+.toolbar select { width: auto; min-width: 200px; }
+
+/* Celda con imagen o avatar + texto */
+.cell-main { display: flex; align-items: center; gap: 12px; }
+.cell-main small { display: block; color: var(--ink-2); }
+.thumb {
+  flex-shrink: 0; width: 44px; height: 44px; border-radius: 10px;
+  display: grid; place-items: center; object-fit: cover;
+  background: var(--panel); color: var(--ink-3);
+}
+
+/* Imagen del producto en el formulario */
+.image-field { display: flex; gap: 14px; align-items: flex-start; }
+.image-field .field { flex: 1; }
+.image-preview {
+  flex-shrink: 0; width: 84px; height: 84px; border-radius: 12px; overflow: hidden;
+  display: grid; place-items: center; background: var(--panel); color: var(--ink-3); font-size: 24px;
+}
+.image-preview img { width: 100%; height: 100%; object-fit: cover; }
+.field-hint.is-error { color: var(--critical-text); }
+
+/* ---------- Tablero ---------- */
+.kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.kpi { display: flex; flex-direction: column; gap: 4px; padding: 20px; border-radius: var(--radius); background: var(--panel); }
+.kpi.dark { background: var(--ink); color: #fff; }
+.kpi-label { font-size: 14px; font-weight: 600; color: var(--ink-2); }
+.kpi.dark .kpi-label { color: #bdbdbd; }
+.kpi-value { font-size: 28px; font-weight: 700; letter-spacing: -0.03em; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+
+/* ---------- Informe ---------- */
+.summary { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+.summary-item { padding: 10px 18px; border-radius: 12px; background: var(--panel); }
+.summary-item span { display: block; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+.summary-item strong { font-size: 20px; letter-spacing: -0.02em; }
+
+/* ---------- Celular y tablet ---------- */
+@media (max-width: 1000px) {
+  .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  body.admin { grid-template-columns: minmax(0, 1fr); }
+  .sidebar {
+    position: static; height: auto; margin: 12px 12px 0; padding: 12px;
+    flex-direction: row; align-items: center; gap: 12px; overflow-x: auto; scrollbar-width: none;
+  }
+  .brand div, .nav a span, .user-chip, .sidebar-user .btn span { display: none; }
+  .nav { flex-direction: row; }
+  .sidebar-user { margin: 0 0 0 auto; padding: 0; background: none; }
+  .main { padding: 20px 16px 40px; }
+  .table { display: block; overflow-x: auto; }
+}

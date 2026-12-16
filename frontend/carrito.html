@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito · BikeStore</title>
+  <link rel="icon" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script src="js/file-guard.js"></script>
+</head>
+<body>
+  <div class="store">
+    <header class="store-header" id="header"></header>
+
+    <h1 class="page-title" id="titulo">Tu carrito</h1>
+
+    <!-- Carrito vacío -->
+    <section class="empty-state card" id="vacio" hidden>
+      <i class="fa-solid fa-cart-shopping"></i>
+      <p>Tu carrito está vacío.</p>
+      <a class="btn btn-primary" href="index.html">Ver productos</a>
+    </section>
+
+    <!-- Compra realizada -->
+    <section class="empty-state card" id="exito" hidden>
+      <i class="fa-solid fa-circle-check success"></i>
+      <h2>¡Compra exitosa!</h2>
+      <p class="muted" id="exitoDetalle"></p>
+      <a class="btn btn-primary" href="index.html">Seguir comprando</a>
+    </section>
+
+    <!-- Carrito con productos -->
+    <div class="cart-layout" id="contenido" hidden>
+      <section class="card" id="items"></section>
+
+      <aside class="card cart-summary">
+        <h2>Resumen</h2>
+        <div class="summary-row"><span>Productos</span><span id="unidades">0</span></div>
+        <div class="summary-row total"><span>Total</span><strong id="total">$ 0</strong></div>
+
+        <!-- Sin sesión: para comprar hay que iniciar sesión -->
+        <div class="cart-auth" id="pedirLogin" hidden>
+          <p class="notice"><i class="fa-solid fa-lock"></i> Para comprar debes iniciar sesión.</p>
+          <a class="btn btn-primary btn-block" href="login.html?volver=carrito.html">Iniciar sesión para comprar</a>
+          <p class="small muted center">¿No tienes cuenta? <a href="registro.html?volver=carrito.html">Regístrate</a></p>
+        </div>
+
+        <!-- Con sesión de administrador -->
+        <div class="cart-auth" id="soloClientes" hidden>
+          <p class="notice">Estás con una cuenta de administrador. Para comprar ingresa con una cuenta de cliente.</p>
+        </div>
+
+        <!-- Con sesión de cliente: datos de envío y pago simulado (HU 05) -->
+        <form class="checkout" id="checkout" method="post" novalidate hidden>
+          <div class="form-alert" role="alert" hidden></div>
+
+          <label class="field">
+            <span>Dirección de envío</span>
+            <input name="direccion_envio" required minlength="5" maxlength="200" placeholder="Calle 10 # 20-30" autocomplete="street-address">
+            <small class="field-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Ciudad</span>
+            <input name="ciudad" required minlength="3" maxlength="80" placeholder="Bogotá" autocomplete="address-level2">
+            <small class="field-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Método de pago</span>
+            <select name="id_metodo" required></select>
+            <small class="field-error"></small>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block" id="btnPagar">Pagar</button>
+          <p class="small muted center"><i class="fa-solid fa-shield-halved"></i> Pago simulado: no se cobra dinero real.</p>
+        </form>
+      </aside>
+    </div>
+  </div>
+
+  <script type="module" src="js/tienda/carrito.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Categorías · BikeStore Admin</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/file-guard.js"></script>
+</head>
+<body class="admin">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1>Categorías</h1>
+        <p class="muted">Organiza el catálogo. Solo se pueden eliminar si no tienen productos.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnNueva">
+        <i class="fa-solid fa-plus"></i> Nueva categoría
+      </button>
+    </header>
+
+    <section class="card">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Nombre</th>
+            <th>Descripción</th>
+            <th class="num">Productos</th>
+            <th class="actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Formulario crear / editar -->
+  <dialog class="modal modal-sm" id="dialogCategoria">
+    <form id="formCategoria" novalidate>
+      <div class="modal-header">
+        <h2 id="dialogTitulo">Nueva categoría</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-alert" hidden></div>
+        <label class="field">
+          <span>Nombre *</span>
+          <input type="text" name="nombre" required minlength="2" maxlength="60">
+          <small class="field-error"></small>
+        </label>
+        <label class="field">
+          <span>Descripción</span>
+          <textarea name="descripcion" maxlength="255"></textarea>
+          <small class="field-error"></small>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/admin/categorias.js"></script>
+</body>
+</html>

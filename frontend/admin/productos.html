@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productos · BikeStore Admin</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/file-guard.js"></script>
+</head>
+<body class="admin">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1>Productos</h1>
+        <p class="muted">Crea, edita y elimina los productos de la tienda.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="btnNuevo">
+        <i class="fa-solid fa-plus"></i> Nuevo producto
+      </button>
+    </header>
+
+    <section class="card">
+      <div class="toolbar">
+        <label class="search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input class="input" type="search" id="buscar" placeholder="Buscar producto...">
+        </label>
+        <select class="input" id="filtroCategoria"></select>
+      </div>
+
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Producto</th>
+            <th>Categoría</th>
+            <th class="num">Precio</th>
+            <th class="num">Stock</th>
+            <th>Estado</th>
+            <th class="actions">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="tabla"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- Formulario crear / editar -->
+  <dialog class="modal" id="dialogProducto">
+    <form id="formProducto" novalidate>
+      <div class="modal-header">
+        <h2 id="dialogTitulo">Nuevo producto</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Cerrar"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="form-alert" hidden></div>
+
+        <div class="form-grid">
+          <label class="field full">
+            <span>Nombre *</span>
+            <input type="text" name="nombre" required minlength="3" maxlength="120">
+            <small class="field-error"></small>
+          </label>
+
+          <label class="field full">
+            <span>Categoría *</span>
+            <select name="id_categoria" required></select>
+            <small class="field-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Precio (COP) *</span>
+            <input type="number" name="precio" required min="1" step="1">
+            <small class="field-error"></small>
+          </label>
+
+          <label class="field">
+            <span>Stock *</span>
+            <input type="number" name="stock" required min="0" step="1">
+            <small class="field-error"></small>
+          </label>
+
+          <div class="image-field full">
+            <label class="field">
+              <span>Link de la imagen</span>
+              <input type="text" name="imagen_url" placeholder="https://...">
+              <small class="field-hint" id="imagenAyuda">Clic derecho sobre una imagen de internet &gt; "Copiar dirección de imagen" y pégala aquí.</small>
+              <small class="field-error"></small>
+            </label>
+            <div class="image-preview" id="preview"></div>
+          </div>
+
+          <label class="field full">
+            <span>Descripción</span>
+            <textarea name="descripcion" maxlength="2000"></textarea>
+            <small class="field-error"></small>
+          </label>
+
+          <label class="switch full">
+            <input type="checkbox" name="activo">
+            Visible en la tienda
+          </label>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-close>Cancelar</button>
+        <button type="submit" class="btn btn-primary">Guardar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="../js/admin/productos.js"></script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+/* =====================================================================
+   BikeStore - estilos base (compartidos por la tienda y el panel admin)
+   ===================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css');
+
+:root {
+  /* Tinta y superficies (blanco y negro como el mockup) */
+  --ink: #111111;
+  --ink-2: #666666;
+  --ink-3: #9a9a9a;
+  --surface: #ffffff;
+  --panel: #f4f4f4;   /* tarjeta gris del header */
+  --field: #ebebeb;   /* fondo del buscador */
+  --line: #e7e7e7;
+  --axis: #c2c2c2;
+
+  /* Colores de estado */
+  --good: #0aac23;
+  --warning: #fbb315;
+  --critical: #dc3c3d;
+  --critical-text: #b42324;
+
+  --radius: 16px;
+  --radius-sm: 10px;
+  --shadow: 0 1px 2px rgba(0, 0, 0, .04), 0 12px 32px rgba(0, 0, 0, .08);
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 { margin: 0; font-weight: 800; letter-spacing: -0.03em; line-height: 1.15; }
+h1 { font-size: 30px; }
+h2 { font-size: 18px; letter-spacing: -0.02em; }
+p { margin: 0; }
+a { color: inherit; }
+button, input, select, textarea { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+
+.muted { color: var(--ink-2); }
+.small { font-size: 13px; }
+.link { font-size: 14px; font-weight: 600; color: var(--ink-2); text-decoration: none; }
+.link:hover { color: var(--ink); text-decoration: underline; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  height: 42px; padding: 0 18px;
+  border: 0; border-radius: var(--radius-sm);
+  font-weight: 600; white-space: nowrap; text-decoration: none;
+  cursor: pointer; transition: background .15s, opacity .15s;
+}
+.btn-sm { height: 36px; padding: 0 14px; font-size: 14px; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: #333; }
+.btn-secondary { background: var(--field); }
+.btn-secondary:hover { background: #dfdfdf; }
+.btn-danger { background: var(--critical); color: #fff; }
+.btn-danger:hover { background: #c22f30; }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.btn.is-loading { opacity: .7; pointer-events: none; }
+.btn.is-loading::after {
+  content: ''; width: 14px; height: 14px; border-radius: 50%;
+  border: 2px solid currentColor; border-right-color: transparent;
+  animation: spin .7s linear infinite;
+}
+
+.icon-btn {
+  width: 34px; height: 34px; display: inline-grid; place-items: center;
+  border: 0; border-radius: 8px; background: transparent; color: var(--ink-2);
+  cursor: pointer; transition: background .15s, color .15s;
+}
+.icon-btn:hover { background: var(--field); color: var(--ink); }
+.icon-btn.danger:hover { background: #fdecec; color: var(--critical); }
+.icon-btn:disabled { opacity: .3; cursor: not-allowed; background: transparent; }
+
+/* ---------- Formularios ---------- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > span { font-size: 13px; font-weight: 600; }
+.field input, .field select, .field textarea, .input {
+  width: 100%; height: 42px; padding: 0 14px;
+  border: 2px solid transparent; border-radius: var(--radius-sm);
+  background: var(--field); outline: none;
+  transition: border-color .15s, background .15s;
+}
+.field textarea { height: auto; min-height: 96px; padding: 10px 14px; resize: vertical; }
+.field input:focus, .field select:focus, .field textarea:focus, .input:focus { border-color: var(--ink); background: #fff; }
+.field.has-error input, .field.has-error select, .field.has-error textarea { border-color: var(--critical); background: #fff; }
+.field-error { font-size: 12.5px; color: var(--critical-text); }
+.field-error:empty { display: none; }
+.field-hint { font-size: 12px; color: var(--ink-3); }
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-alert {
+  padding: 10px 14px; border-radius: var(--radius-sm);
+  background: #fdecec; color: var(--critical-text); font-size: 14px;
+}
+
+.search { position: relative; }
+.search i { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--ink-3); pointer-events: none; }
+.search input { padding-left: 40px; }
+
+/* Interruptor (checkbox) */
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 14px; font-weight: 600; }
+.switch input { appearance: none; width: 40px; height: 24px; border-radius: 999px; background: var(--axis); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+.switch input::after { content: ''; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+.switch input:checked { background: var(--ink); }
+.switch input:checked::after { transform: translateX(16px); }
+.switch input:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ---------- Tarjetas y tablas ---------- */
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+.card-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+
+.table-wrap { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.table th {
+  padding: 10px 12px; text-align: left; white-space: nowrap;
+  font-size: 12px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2);
+  border-bottom: 1px solid var(--line);
+}
+.table td { padding: 12px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+.table tbody tr:last-child td { border-bottom: 0; }
+.table tbody tr:hover { background: #fafafa; }
+.table .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.table .nowrap { white-space: nowrap; }
+.table .actions { text-align: right; white-space: nowrap; }
+.table-empty { padding: 40px 12px !important; text-align: center; color: var(--ink-2); }
+
+/* ---------- Badges de estado (punto de color + texto) ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px 3px 8px; border-radius: 999px;
+  background: var(--panel); font-size: 12.5px; font-weight: 600; white-space: nowrap;
+}
+.badge::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-3); }
+.badge.good::before { background: var(--good); }
+.badge.warning::before { background: var(--warning); }
+.badge.critical::before { background: var(--critical); }
+.badge.dark { background: var(--ink); color: #fff; }
+.badge.dark::before { background: #fff; }
+
+/* ---------- Modal (<dialog>) ---------- */
+dialog.modal {
+  width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px);
+  padding: 0; border: 0; border-radius: 20px; box-shadow: 0 24px 64px rgba(0, 0, 0, .25);
+}
+dialog.modal-sm { width: min(440px, calc(100vw - 32px)); }
+dialog.modal::backdrop { background: rgba(17, 17, 17, .45); }
+.modal-header { display: flex; align-items: center; justify-content: space-between; padding: 22px 24px 0; }
+.modal-body { padding: 20px 24px; display: flex; flex-direction: column; gap: 16px; }
+.modal-footer { display: flex; justify-content: flex-end; gap: 10px; padding: 4px 24px 22px; }
+
+/* ---------- Toasts ---------- */
+.toast-container { position: fixed; right: 20px; bottom: 20px; z-index: 1000; display: flex; flex-direction: column; gap: 10px; }
+.toast {
+  display: flex; align-items: flex-start; gap: 10px;
+  min-width: 260px; max-width: 400px; padding: 12px 16px;
+  border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px;
+  box-shadow: var(--shadow); animation: toast-in .2s ease;
+}
+.toast i { margin-top: 3px; }
+.toast-success i { color: #4ade80; }
+.toast-error i { color: #ff8a8a; }
+
+/* ---------- Login y registro (tienda y admin) ---------- */
+.login-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--panel); }
+.login-card { width: min(420px, 100%); padding: 40px 32px 32px; border-radius: 24px; background: #fff; box-shadow: var(--shadow); }
+.login-logo { width: 68px; height: 68px; margin-bottom: 18px; }
+.login-card h1 { font-size: 26px; }
+.login-card p { margin-top: 6px; }
+.login-card form { display: flex; flex-direction: column; gap: 16px; margin-top: 28px; }
+.login-card .btn { width: 100%; height: 48px; margin-top: 4px; }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) {
+  .form-grid { grid-template-columns: 1fr; }
+}

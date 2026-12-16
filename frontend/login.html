@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar sesión · BikeStore</title>
+  <link rel="icon" href="assets/img/logo.svg">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/tienda.css">
+  <script src="js/file-guard.js"></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <a href="index.html"><img class="login-logo" src="assets/img/logo.svg" alt="BikeStore"></a>
+    <h1>Iniciar sesión</h1>
+    <p class="muted">Ingresa a tu cuenta para comprar.</p>
+
+    <!-- data-api: a dónde se envía el formulario (lo usa js/tienda/cuenta.js) -->
+    <form id="cuentaForm" data-api="/auth/login" method="post" novalidate>
+      <div class="form-alert" role="alert" hidden></div>
+
+      <label class="field">
+        <span>Correo electrónico</span>
+        <input type="email" name="email" required maxlength="120" autocomplete="username" placeholder="tucorreo@correo.com">
+        <small class="field-error"></small>
+      </label>
+
+      <label class="field">
+        <span>Contraseña</span>
+        <input type="password" name="password" required maxlength="64" autocomplete="current-password" placeholder="••••••••">
+        <small class="field-error"></small>
+      </label>
+
+      <button type="submit" class="btn btn-primary">Ingresar</button>
+    </form>
+
+    <p class="login-foot">¿No tienes cuenta? <a href="registro.html" data-volver>Regístrate</a></p>
+    <a class="link login-back" href="index.html"><i class="fa-solid fa-arrow-left"></i> Volver a la tienda</a>
+  </main>
+
+  <script type="module" src="js/tienda/cuenta.js"></script>
+</body>
+</html>

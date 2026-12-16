@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tablero · BikeStore Admin</title>
+  <link rel="icon" href="../assets/img/logo.svg">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script src="../js/file-guard.js"></script>
+</head>
+<body class="admin">
+  <aside class="sidebar" id="sidebar"></aside>
+
+  <main class="main">
+    <header class="page-header">
+      <div>
+        <h1>Tablero</h1>
+        <p class="muted">Resumen general de la tienda.</p>
+      </div>
+    </header>
+
+    <section class="kpis">
+      <article class="kpi dark">
+        <span class="kpi-label">Ventas totales</span>
+        <strong class="kpi-value" id="kpiVentas">—</strong>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">Pedidos</span>
+        <strong class="kpi-value" id="kpiPedidos">—</strong>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">Clientes</span>
+        <strong class="kpi-value" id="kpiClientes">—</strong>
+      </article>
+      <article class="kpi">
+        <span class="kpi-label">Productos activos</span>
+        <strong class="kpi-value" id="kpiProductos">—</strong>
+      </article>
+    </section>
+
+    <section class="grid-2">
+      <article class="card">
+        <h2 class="card-title">Últimos pedidos</h2>
+        <table class="table">
+          <thead><tr><th>Pedido</th><th>Cliente</th><th>Estado</th><th class="num">Total</th></tr></thead>
+          <tbody id="tablaPedidos"></tbody>
+        </table>
+      </article>
+
+      <article class="card">
+        <h2 class="card-title">Productos con poco stock</h2>
+        <table class="table">
+          <thead><tr><th>Producto</th><th class="num">Stock</th></tr></thead>
+          <tbody id="tablaStock"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="../js/admin/dashboard.js"></script>
+</body>
+</html>
